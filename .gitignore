@@ -1,0 +1,21 @@
+# Build artifacts & temporary files
+*.olean
+*.ilean
+*.c
+*.o
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.log
+!lean/verify.log
+.lake/
+work/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

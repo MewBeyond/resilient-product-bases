@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.sha256 text eol=lf
+*.log text eol=lf
+lean-toolchain text eol=lf

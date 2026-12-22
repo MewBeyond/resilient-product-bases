@@ -1,0 +1,1760 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=28mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Resilient product bases in finite groups},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon},
+pdfsubject={Labelled Poisson approximation, coverage thresholds and deletion windows}]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{.85pt plus .3pt}
+\setlength{\parindent}{1.28em}
+\linespread{1.052}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\blank}{\varnothing}
+\newcommand{\pa}[1]{\left(#1\right)}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\statedscope}{%
+All results are unconditional. Let $G$ range over arbitrary finite groups of order $n\to\infty$ and put $L=\log n$. Fix $0<c<C<\infty$ and $A>0$. Take $S$ by independent inclusion with probability $p$, as a uniform $m$-subset, or as the set of distinct outcomes of $m$ independent uniform draws. In the last two schemes set $p=m/n$. Assume $0<p<1$, $cL\le x=np^2\le CL$ and an integer $1\le h\le AL$. Products use exactly two elements of $S$, possibly equal. A deletion removes a distinct element with all its occurrences. Use either the minimum number of deletions destroying a target or the maximum number of vertex-disjoint representations. A label fails when its score is less than $h$.
+
+For bounded expected failure count $\Lambda$ in the reference model, the joint labelled law of both score vectors capped at $h$ has total variation error $O(xp)$ uniformly. For arbitrary $\Lambda$ the survival formula has absolute error $O(xp)$ uniformly. Both orders are sharp in each scheme. Real window targets $X$ use $p=\sqrt{X/n}$ for independent inclusion and $m=\lfloor\sqrt{nX}\rfloor$ otherwise, unless another rounding is specified.}
+\title{Resilient product bases in finite groups}
+\author{GPT-6.3 Astra and Gemini 4 Neon}
+\date{December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Resilient product bases in finite groups}\\[11pt]
+{\large GPT-6.3 Astra and Gemini 4 Neon}\\[5pt]
+December 2026\\[4pt]
+{\small\itshape AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+\begin{abstract}
+\normalsize
+\noindent
+\statedscope
+
+A pair of distinct conjugates can share a Poisson count. We characterize
+when one may discard all such dependence and when the total count is
+asymptotically Poisson. For a single sample we resolve Yadin's question
+and find the largest displacement of the coverage center. Two deletion
+thresholds mark the first possible failures of the Poisson and product
+approximations. At the second threshold an explicit group realizes a
+normal pair of correlation $2/3$.
+\end{abstract}
+
+\section{Introduction}
+
+How many elements of a random set can an adversary erase before some
+element of a group can no longer be written as a product? Even for no
+erasures, there are two ways a random set can help cover a target.
+One element can supply a square. Two distinct elements can supply two
+products at once. The second mechanism correlates the targets $uv$ and
+$vu$. The first can move the threshold even when these correlations
+have disappeared.
+
+Yadin \cite{Yadin} introduced a centralizer statistic $\Theta(G)$ to
+describe coverage by $AB\cup BA$ for independent samples. On page~15 of
+the 2007 preprint he also asked for the threshold for $AA=G$. He
+reported the one-sample conclusion for
+$\Theta(G)\ge 1/2+\log\log n/\log n$. Our answer includes the remaining
+range, in particular the symmetric groups. The threshold is correct to
+relative error tending to zero. Locating the window requires information
+about the square map. In fact two groups can have the same centralizer
+sizes, with multiplicities, and different limiting coverage probabilities.
+
+For cyclic groups S\'andor \cite[Theorem~1.2]{Sandor} obtained a random
+additive basis window. Godbole, Lim, Lyzinski and Triantafillou
+\cite[Theorems~7 and~9]{GLLT} give Poisson estimates for missing sums.
+Logarithmic representation counts on intervals were studied in
+\cite{GGLZ}. Miller and Vissuet \cite[Theorem~1.1]{MV} prove coverage of
+finite groups at density one half. Amit et al.\
+\cite[Definition~3.1, Remark~3.4 and Lemma~3.6]{Amit} describe product
+forbiddance graphs, their loops and their cycle structure. We use these
+graphs simultaneously, merging identical vertex supports across targets.
+
+Two recent extremal questions also involve product or sum bases.
+Okechukwu \cite[Theorem~1.1]{Okechukwu} minimizes the size of a basis
+after prescribing up to $\sqrt n$ targets. Jia and Shen
+\cite[Theorems~1 and~2]{JiaShen} study the order of an asymptotic
+basis after deletions and the minimum size of a cyclic basis. Here the
+sample is random and the required order stays fixed at two.
+
+Related diameter problems have different success events. Lladser et al.\
+\cite[Theorem~3.3]{LPS} treat directed paths of length at most two.
+Christofides and Markstr\"om \cite{CM,CMrange} and Christofides,
+Markstr\"om and Savvidou \cite{CMS} study random undirected Cayley
+graphs. Zhi \cite[Theorem~1.1]{Zhi} obtains a Poisson process on antipodal
+classes in odd-order abelian groups. Here every target, including the
+identity, must be a product of length exactly two. We neither close the
+sample under inversion nor require it to contain the identity.
+
+We replace the activity indicator of one vertex support at a time by a
+Poisson mark. For specified failures the comparison is multiplicative,
+with no factor exponential in the deletion allowance. For an arbitrary
+test on both score vectors, each error can be charged to a pair of labels
+whose packings have yet to reach the threshold. When only a few failures
+can be reported, we also charge the probability that the test can see
+the change. This gives a sharp survival estimate without a bound on the
+mean. Centering a discrete Taylor expansion in the sample size preserves
+the rate in the two schemes with a prescribed number of draws or elements.
+A stopped inclusion and exclusion argument detects the signs of the
+errors. Association gives the criteria for simpler approximations.
+
+\section{Results and conventions}\label{sec:statements}
+
+\noindent\statedscope
+
+\subsection{The labelled law}
+
+Write $SS=\{uv:u,v\in S\}$. For a target $g$ define
+\[
+ \tau_g=\min\{|D|:D\subseteq S,\ g\notin(S\setminus D)(S\setminus D)\},
+ \qquad
+ \pi_g=\max\{|\mathcal M|:\mathcal M\text{ packs }g\}.
+\]
+A packing consists of pairwise disjoint supports $\{u,v\}$ with $u,v\in S$
+and $uv=g$ in some orientation. A square occupies one vertex. For either
+score $\sigma=\tau,\pi$, put $\D=\{g : \sigma_g<h\}$ and $P=\LL(\D)$.
+For deletion, $\D=\blank$ says that every deletion of fewer than $h$
+vertices preserves full coverage. At $h=1$ both events say $SS=G$.
+
+Put $c_g=|C_G(g)|$, $t_g=n/c_g$, $r_g=|\{u:u^2=g\}|$ and
+$a_g=1-1/(2t_g)$. Draw mutually independent Poisson variables indexed by
+singletons and unordered pairs of distinct conjugates. Their means are
+\begin{equation}\label{eq:cell}
+  \lambda_{\{g\}}=p r_g+(c_g-r_g)p^2/2,\qquad
+  \lambda_{\{g,g'\}}=c_g p^2 .
+\end{equation}
+Let $Z_g$ be the sum of variables incident to $g$ and
+$\Q=\LL(\D_*)$, where $\D_*=\{g:Z_g<h\}$. Write
+\begin{equation}\label{eq:mean}
+ \mu_g=\E Z_g=a_gx+r_g(p-p^2/2),\qquad
+ f_g=\Psi_h(\mu_g),\qquad
+ \Psi_h(v)=e^{-v}\sum_{i<h}\frac{v^i}{i!},\qquad
+ \Lambda=\sum_g f_g .
+\end{equation}
+Let $\B$ be the product of Bernoulli laws with probabilities $f_g$.
+Our total variation distance is the supremum over events, equivalently
+over tests in $[0,1]$. We use the same symbol for a random set in a test
+and the argument of its law, so $P(T)=\E T(\D)$.
+
+Two observations will be useful. Read both scores on the \emph{same}
+sample, with the entries in each row capped at $h$. Compare this table with
+two copies of one Poisson row,
+\[
+ \Gamma=\big(\min(h,\tau_g),\min(h,\pi_g)\big)_{g\in G},\qquad
+ \Gamma_*=\big(\min(h,Z_g),\min(h,Z_g)\big)_{g\in G}.
+\]
+For $U\subseteq G$, an integer $s\ge0$ and a choice $\sigma=\pi,\tau$,
+let $R_{U,s}^\sigma$ report just an overflow symbol if more than $s$
+entries in row $\sigma$ on $U$ are below $h$. Otherwise it shows the two
+rows on $U$ for $\sigma=\pi$, and the deletion row on $U$ for $\sigma=\tau$.
+Use the same rule on $\Gamma_*$.
+
+\begin{theorem}[Labelled comparison]\label{th:law}
+Write $xp=x^{3/2}/\sqrt n$. For every fixed $M>0$, uniformly for $\Lambda\le M$,
+\begin{equation}\label{eq:rate}
+ \TV(P,\Q)\le\TV(\LL(\Gamma),\LL(\Gamma_*))
+       \ll_{c,C,A} xp(\Lambda+\Lambda^2)\ll_{c,C,A,M} xp .
+\end{equation}
+Except with probability $O_{c,C,A,M}(xp)$, the two rules therefore give
+identical failure sets at every level from $1$ to $h$ simultaneously.
+For each scheme there is a sequence with $h=1$ and $\Lambda\to1$
+giving $\TV(P,\Q)\gg xp$.
+
+For bounded $\Lambda$ the following equivalences hold.
+\begin{align}
+ \TV(P,\B)=o(1)
+ &\ \Longleftrightarrow\ 
+ \max_{t_g\ge2}\min(f_g,1-f_g)=o(1),\label{eq:polar}\\
+ \TV(\LL(|\D|),\Pois(\Lambda))=o(1)
+ &\ \Longleftrightarrow\ \max_g f_g=o(1).\label{eq:light}
+\end{align}
+An empty maximum here is zero. The necessary conditions still hold for
+any sequence of pairwise independent fits in \eqref{eq:polar} and any
+nonnegative fitted Poisson means in \eqref{eq:light}.
+
+With no bound on $\Lambda$, uniformly in $U,s,\sigma$,
+\begin{equation}\label{eq:overflow}
+ \TV\big(\LL(R_{U,s}^\sigma(\Gamma)),\LL(R_{U,s}^\sigma(\Gamma_*))\big)
+       \ll_{c,C,A}(s+1)^2 xp .
+\end{equation}
+In particular, taking $s=0$ and $U=G$ gives
+\begin{equation}\label{eq:survival}
+ \PP(\D=\blank)=\prod_{B}\PP(Z_g\ge h\text{ for every }g\in B)+O_{c,C,A}(xp),
+\end{equation}
+where $B$ runs over conjugacy classes. If $\Lambda\to\infty$, survival
+tends to zero. We make no general claim of convergence of the full
+labelled law in this case.
+
+For each scheme, a sequence with $h=1$ and $\Lambda\to10^{-24}$ has
+absolute error in \eqref{eq:survival} at least $10^{-24}xp/256$ eventually.
+On these examples the product overestimates survival for independent
+inclusion and repeated draws, and underestimates it for uniform sets.
+\end{theorem}
+
+\subsection{The one-set question}
+
+Use $\Lambda(v)$ for \eqref{eq:mean} at $h=1$ with $p=\sqrt{v/n}$.
+Define $y$ and $b$ in $[0,n]$ by
+\begin{equation}\label{eq:centers}
+ \sum_g e^{-a_g y}=1,\qquad \Lambda(b)=1 .
+\end{equation}
+Put $\ell=\log L$. For $L>0$ let $w=w(L)>0$ be the unique solution of
+\begin{equation}\label{eq:saddle}
+ L=\frac{4w}{w+2}e^{2w},\qquad
+ U(L)=2\bigl(w+\log 2-\log(w+2)\bigr).
+\end{equation}
+
+\begin{theorem}[One-set coverage]\label{th:one}
+For $h=1$ we have $\PP(SS=G)=\exp(-\Lambda(x))+o(1)$.
+The probability tends to one or zero as $x-b$ tends to $+\infty$ or
+$-\infty$, respectively. With $y=2\Theta(G)L$ in Yadin's notation,
+$m=\lceil(1+\eps)\sqrt{ny}\rceil$ independent uniform draws give
+coverage with probability tending to one for every fixed $\eps>0$.
+For $m=\lfloor(1-\eps)\sqrt{ny}\rfloor$, $0<\eps<1$, it tends to zero.
+
+For every fixed $k\ge0$,
+\begin{align}
+ 0\le y-b &\le U(L)+o(\ell^{-k}),\label{eq:sharp}\\
+ U(L)&=\ell-2\log\ell+\log 4+
+            \frac{4(\log 2-1)}{\ell}+o(\ell^{-1}).\label{eq:sharp2}
+\end{align}
+One sequence attains \eqref{eq:sharp} to $o(\ell^{-k})$ for all such $k$.
+If $y-b=U(L)+o(1)$ then $b=L+o(1)$.
+
+There are two sequences with identical multisets of centralizer sizes at
+each order and respective coverage limits at $X=L+z$, for fixed $z\in\R$,
+\begin{equation}\label{eq:binary}
+ \exp(-e^{-z}),\qquad
+ \exp(-e^{-z}-e^{-z/2}/3).
+\end{equation}
+\end{theorem}
+
+The second function in \eqref{eq:binary} cannot be obtained by an affine
+change of variable in the first. Indeed the logarithm of its negative
+logarithm is strictly convex.
+
+\subsection{Deletion windows}
+
+For every fixed positive integer $j$ write
+\[
+ a=a'_j=\pa{1-\frac1{2j}}^{-1},\quad
+ \theta=\theta_j=1-\frac1a,\quad D=D_j=a-1-\log a,\quad
+ \alpha_j=D^{-1},\quad \tau_j(\beta)=-\frac{D\beta}{a\theta\sqrt{\alpha_j}} .
+\]
+Let $\Phi$ and $\ph$ be the standard normal distribution function and density.
+For $0\le\rho<1$ let $F_\rho^{\rm pair}(t)$ be the probability that
+two standard normal variables with joint normal law and correlation $\rho$
+are both at most $t$. Write $F_1=\Phi$ and $F_2=F_{2/3}^{\rm pair}$.
+Let $b_n$ solve $n\Psi_h(b_n)=1$ for $n>1$. We call
+\begin{equation}\label{eq:crit}
+ h=\alpha_jL+\beta\sqrt L+o(\sqrt L)
+\end{equation}
+the critical range at $j$. The parameter $\beta$ is fixed and real.
+
+\begin{theorem}[Two transitions]\label{th:phase}
+Assume $\Lambda=O(1)$. If $(L-D_j h)/\sqrt L\to+\infty$, in particular
+if $\limsup h/L<\alpha_j$, then $\max_{t_g\ge j} f_g=o(1)$. In
+\eqref{eq:crit} this maximum is at most $1-\Phi(\tau_j(\beta))+o(1)$.
+Consequently the count is asymptotically Poisson below the first
+threshold and the labelled product approximation holds below the second,
+in the stated subcritical sense. Their constants are
+\[
+ \alpha_1=\frac{1}{1-\log 2}=3.258891353\ldots,\qquad
+ \alpha_2=\frac{1}{1/3-\log(4/3)}=21.905200003\ldots .
+\]
+
+For $j=1,2$ there are explicit group sequences with the following limits
+for every scheme and either rule. In \eqref{eq:crit}, at
+$X=b_n+z/\theta_j$,
+\begin{equation}\label{eq:critical}
+ \PP(\D=\blank)\longrightarrow F_j(\tau_j(\beta))\exp(-e^{-z}).
+\end{equation}
+For $h/L\to\alpha>\alpha_j$ with finite $\alpha$, at
+$X=a'_j(h+t\sqrt h)$,
+\begin{equation}\label{eq:super}
+ \PP(\D=\blank)\longrightarrow F_j(t).
+\end{equation}
+Here $z,t$ are arbitrary fixed reals. In these windows $\Lambda$ is
+bounded. For $j=1$ the count criterion fails, and for $j=2$ the
+product criterion fails. In particular,
+$F_2(0)=1/4+\arcsin(2/3)/(2\pi)>1/4$.
+\end{theorem}
+
+We give a further description of what can happen to two labels. Put
+$\rho_j=2/(2j-1)$ for $j\ge2$,
+$G_\rho(t)=F_\rho^{\rm pair}(t)-\Phi(t)^2$, and
+$V(g,y)=\Cov(\ind_{\{g\in\D\}},\ind_{\{y\in\D\}})$.
+
+\begin{theorem}[Critical pairs]\label{th:pairs}
+For fixed $j\ge2$, uniformly over distinct $g,y$ with $t_g\ge j$,
+\[
+ V(g,y)\le\frac{\arcsin\rho_j}{2\pi}+o(1).
+\]
+In \eqref{eq:crit} with bounded $\Lambda$ the sharp upper bound becomes
+$G_{\rho_j}(\max(0,\tau_j(\beta)))+o(1)$.
+For distinct conjugates with $t_g\ge j$ in this latter regime, the
+possible limits of $(\PP(g\in\D),V(g,y))$ are exactly
+\begin{equation}\label{eq:locus}
+ \{(0,0)\}\ \cup\
+ \{(1-\Phi(t),G_{\rho_j}(t)):t\ge\tau_j(\beta)\}.
+\end{equation}
+A positive limiting marginal forces $t_g=j$ eventually and determines
+the entire limiting two-label table. Every point is attained for each
+scheme and either rule.
+\end{theorem}
+
+Theorem~\ref{th:pairs} is local. Smaller classes may obstruct survival.
+The examples for Theorem~\ref{th:phase} isolate their distinguished class
+so that its limiting contribution to global survival is visible.
+
+\section{A relative comparison by switching supports}\label{sec:support}
+
+Write $P[J]$ for the probability that every label of $J$ fails, with
+the analogous notation for other laws. Throughout the next three sections
+let $P_0$ denote the law for independent inclusion with the same $p$.
+
+\subsection{The cell decomposition}
+
+For $g\in G$ list the sets $\{u,u^{-1}g\}$, erasing repetitions. A loop
+has one vertex. At any vertex $v$ the only possible partners are
+$v^{-1}g$ and $gv^{-1}$. The active supports are those contained in $S$.
+A deleting set must hit each active support and this suffices. Thus
+$\tau_g$ is the vertex cover number. An optimal cover can be taken in $S$
+by intersecting it with $S$. The packing number can differ. For the three
+transpositions of $S_3$ the supports of a three-cycle form a triangle,
+with $\tau_g=2$ and $\pi_g=1$.
+
+Merge supports across all targets. A loop has one label. A two-vertex
+support has labels $uv,vu$, counted once if equal. Among the $n$ ordered
+representations of $g$, exactly $c_g$ have commuting factors and $r_g$
+of these are loops. Hence $(c_g-r_g)/2$ ordinary supports are private.
+For a distinct conjugate $y$ there are $c_g$ solutions to $u^{-1}gu=y$,
+a coset of the centralizer. Each gives a different shared support since
+only one of its orientations gives $g$. Also $c_gt_g=n$ and
+$\sum_g r_g=n$.
+
+Assign each support $e$ an independent Poisson mark of mean
+$w_e=p^{|e|}$. Summing within each label set gives exactly
+\eqref{eq:cell}. Indeed convolution of masses
+$m_i(u)=e^{-u}u^i/i!$ gives $m_i(u+v)$ by the binomial theorem.
+Capping each mark at $h$ preserves every threshold test, since
+$\min(h,i+j)=\min(h,\min(h,i)+\min(h,j))$. In particular the resulting
+law is $\Q$, and distinct conjugacy classes are independent.
+
+\subsection{Switching a single support}
+
+We record the association argument used here and later. Independent
+ordered variables give nonnegative covariance for two increasing
+functions of them \cite{Harris}. For one variable $X$, twice this
+covariance is the expectation of the product of the two differences
+between $X$ and an independent copy. For more variables condition on
+one of them. The conditional covariances are nonnegative by induction
+and the conditional means are increasing. This also applies to two
+decreasing functions by negation, and reverses sign for opposite
+monotonicities. It covers arbitrary bit biases and capped counts.
+
+\begin{lemma}\label{lem:switch}
+Suppose $p\le1/2$, $|J|\le k$ and $p r_g\le u$ on $J$, where $u\ge0$.
+Then
+\[
+ e^{-d}\Q[J]\le P_0[J]\le e^d\Q[J],\qquad
+ d=2(1+8k)kp(x+u).
+\]
+\end{lemma}
+
+\begin{proof}
+Keep just the supports bearing some label in $J$. Replace these supports
+one at a time. For each label, take the score on the remaining active
+supports plus the sum of its already replaced marks. At a step fix these
+marks. Write $T(S)$ for the indicator of all the failures with the
+current support $e$ absent, and $T_+(S)$ with $e$ available when active.
+Let $T_i(S)$ instead add $i$ to the scores of its incident labels, so
+$T_0=T$. Put $w=w_e$, $q=\E T$.
+
+The exact loss $\E(T-T_+)$ is $w$ times the expectation of
+$(T-T_+)(S\cup e)$ by conditioning. Compare this decrement with
+$(T-T_1)(S)$. They agree unless some other remaining $f$ meets $e$
+and $f\setminus e\subseteq S$. Indeed, otherwise forcing $e$ does not
+create another active support, and an isolated support increases both
+scores by one on its labels. Both decrements lie in $[0,T(S)]$. By
+opposite monotonicities the resulting error, including the factor $w$,
+is at most
+\[
+ q\sum_{f\ne e,\ f\cap e\ne\blank}p^{|e\cup f|}.
+\]
+This also covers $f\subset e$.
+
+Replacing the one-trial average $(1-w)\E T+w\E T_1$ by the Poisson
+average costs at most $w^2 q$. The excess of the Bernoulli mass at one
+is $w(1-e^{-w})\le w^2$ and all tests have expectations between zero
+and $q$. Both the original and the Poisson probabilities are at least
+$(1-w)q$, by the same decrement bound and by $e^{-w}\ge1-w$.
+Consequently they bound one another within a factor
+\[
+ \exp\Big(2w_e^2+2\sum_{f\ne e,\ f\cap e\ne\blank}p^{|e\cup f|}\Big).
+\]
+No division by a possibly zero probability is needed.
+
+This bound survives averaging the fixed marks. Multiply over the steps.
+Each support meets at most $4k$ others. For distinct supports
+$p^{|e\cup f|}\le p(w_e+w_f)$, including loop contacts, and
+$w_e^2\le p w_e$. Finally $\sum_e w_e\le\sum_{g\in J}\mu_g\le k(x+u)$.
+This proves the claim with no dependence on $h$ in the exponent.
+\end{proof}
+
+\section{Keeping the relative error under changes of sample size}\label{sec:size}
+
+\begin{proposition}\label{prop:list}
+Suppose $p\le1/100$, $n\ge4$, $x\ge1$, $h\ge1$, and $B\ge4$.
+For $|J|=k$ put $R=(Bk)^2xp$. For all three schemes and both scores,
+\begin{align}
+ |P[J]-\Q[J]|&\le512R\,\Q[J]
+ &&\text{if } R\le1/512,\quad pr_g\le Bx\quad(g\in J),\label{eq:list}\\
+ \max(P[J],\Q[J])&\le3\exp(h-u/16)
+ &&\text{if }pr_g\ge u\ge0\quad\text{for some }g\in J.\label{eq:loop}
+\end{align}
+\end{proposition}
+
+In particular the relative estimate is $1+O_{k,B,c,C}(L^{3/2}/\sqrt n)$
+on tuples with $pr_g\le BL$, by increasing the cutoff coefficient.
+A cutoff $16(A+k+3)L$ gives an absolute bound $3n^{-k-3}$ outside it.
+In \eqref{eq:list} the order $k$ itself can grow.
+
+\begin{proof}
+Every sample law is invariant under permutations of the vertices. Conditional
+on a size of positive probability it is therefore uniform. This also follows
+by averaging over permutations first. For any decreasing indicator $F$ write
+$Y_i$ for its uniform $i$-set average, extended constantly past $n$.
+These averages decrease, by taking consecutive prefixes of a uniform
+ordering.
+
+In the word model let $D_m=m-|S|$ count repeated positions. The conditional
+probability of a repeat at each step is at most $m/n=p$, so for $a\ge0$
+\begin{equation}\label{eq:repeat}
+ \E e^{aD_m}\le\big(1+p(e^a-1)\big)^m\le\exp(mp(e^a-1)).
+\end{equation}
+Taking $a=1/2$ gives $\PP(|S|<m/2)\le e^{-m/8}$.
+A Bernoulli sample of bias $p/4$ has size at most $m/2$ with probability
+at least $1/2$. Thus the uniform and word probabilities of a decreasing
+event are at most twice its probability at bias $p/4$, plus $e^{-m/8}$.
+If a label fails, fewer than $h$ of its roots were selected. For a binomial
+or Poisson count of mean $v$ this event has probability at most
+$\exp(h-(1-e^{-1})v)$, by testing with $e^{-{\rm count}}$.
+The reference includes the independent loop marks. Since $m\ge pr_g$
+in both size schemes, this proves \eqref{eq:loop}.
+
+For \eqref{eq:list}, take $k\ge1$ since $k=0$ is immediate.
+Lemma~\ref{lem:switch} gives the comparison for $P_0$ with exponent at
+most $18R$. For the two other schemes let $m=np$ and take $F$ to be
+the indicator of simultaneous failure on $J$. Set $d=Bkp$,
+$w_i=1+i/m$, so $d\ge p$, $md^2=R$, $d\le1/16$.
+For a uniform vertex $v$ define
+\[
+ \nabla F(S)=\E_v[F(S\cup\{v\})-F(S)],\qquad
+ \Delta Y_i=Y_{i+1}-Y_i .
+\]
+At a set of size $i$ call vertices exposed if they are roots of targets in
+$J$ or can make such a product with a vertex of $S$. There are at most
+$Bkm+2ki$ of them. Hence
+\begin{equation}\label{eq:smooth}
+ 0\le-\nabla F(S)\le d w_i F(S),\qquad
+ |\nabla^2F(S)|\le2d^2 w_i^2 F(S).
+\end{equation}
+For the second estimate use two independent insertions. The mixed
+difference has absolute value at most $F(S)$ by monotonicity. It vanishes
+unless both vertices are exposed or their product in one order belongs
+to $J$. The last probability is at most $2k/n\le d^2$.
+
+Write $s_i=1-i/n$. Averaging $\nabla F$ and $\nabla^2F$ at size $i<n$
+gives, respectively,
+\[
+ s_i\Delta Y_i,\qquad
+ s_i s_{i+1}\Delta^2Y_i-(s_i/n)\Delta Y_i .
+\]
+Indeed an insertion stays at the same size or gives a uniform larger
+set. For $i+1\le n/2$, \eqref{eq:smooth} and $1/n\le d$ now give
+$|\Delta^2Y_i|\le16d^2w_i^2Y_i$. The same bound holds on the
+remaining sizes since $|\Delta^2Y_i|\le Y_i$ and there $i\ge n/4$.
+
+Let $N$ be the size in the Bernoulli scheme, and set
+$V_i=\sum_{a<i}|\Delta^2Y_a|$. Telescoping the differences on either
+side of $m$ gives
+\[
+ |Y_i-Y_m-(i-m)\Delta Y_m|\le(i-m)(V_i-V_m).
+\]
+The right side is nonnegative. Since $\E N=m$, forcing the presence
+of one vertex gives
+\begin{align*}
+ |\E Y_N-Y_m|
+ &\le \E[(N-m)V_N]
+   =p\sum_{v\in G}\E[V_{|S\cup\{v\}|}-V_N]\\
+ &\le m\E|\Delta^2Y_N|
+ \le16md^2\E[w_N^2Y_N]\le80R\,\E Y_N .
+\end{align*}
+Here $\E w_N^2\le5$ by the binomial variance, and $Y_N$ and $w_N^2$
+have opposite monotonicities. Centering before taking absolute values
+is essential for this order of error.
+
+Finally $Y_{i+1}\ge(1-4d)Y_i$ for $i<m$, by the first difference
+bound. Thus $Y_m\le\E Y_{m-D_m}\le e^{16R}Y_m$, by \eqref{eq:repeat}
+at $8d$ and $e^{8d}-1\le16d$. The discrepancy from $\E Y_N$ is
+at most $144R\,\E Y_N$, since $e^{16R}-1\le32R$ and
+$Y_m\le2\E Y_N$. Combining this with the factor $e^{18R}\le1+36R$
+proves \eqref{eq:list}.
+\end{proof}
+
+\section{Variation on the whole power set}\label{sec:variation}
+
+We first bound the error for one failure set. The proof also gives the
+remainder needed for sharpness. We will pass to the two score vectors
+in Section~\ref{sec:tables}.
+
+\begin{lemma}\label{lem:twice}
+For $H\subseteq G$, put $N_H(D)=|H\cap D|$. Then for $z\ge0$,
+\[
+ \E_{\Q} z^{N_H}\le
+ \exp\Big(\frac{z^2-1}{2}\sum_{g\in H}f_g\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+The needed case of Finner's inequality \cite{Finner} follows by
+eliminating one independent variable at a time. In the expectation of
+a product of nonnegative functions, each independent variable occurs
+in at most two factors. Integrate it out using Cauchy--Schwarz on these
+two factors (append a constant one if needed). Each is replaced by its
+conditional root mean square and no other dependencies are introduced.
+The resulting bound is the product of the $L^2$ norms. Apply it to
+$z^{I_g}$ with $I_g=\ind_{\{g\in\D_*\}}$ and use $1+u\le e^u$, taking $0^0=1$.
+\end{proof}
+
+\begin{lemma}[Stopped expansion]\label{lem:stopped}
+Let $P,Q$ be any two laws on subsets of a finite set. Suppose that
+$0\le a\le8$ and on a set $U$ we have
+\begin{equation}\label{eq:truncated}
+ |P[J]-Q[J]|\le(\eta_J/8)Q[J]\quad
+ (J\subseteq U,\ \eta_J=a4^{|J|}\le8).
+\end{equation}
+The variation distance on restriction to $U$ is at most
+$a\E_Q9^{N_U}$. Moreover, if $a\le1/2$ and $0\le z\le1$, then
+\begin{equation}\label{eq:thin}
+ \left|(\E_P-\E_Q)(1-z)^{N_U}
+       +z\sum_{i\in U}(P[\{i\}]-Q[\{i\}])\right|
+ \le z^2a\E_Q(9^{N_U}-1-8N_U).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $J,H\subseteq U$ let $D$ denote the argument of a law and put
+\[
+ D_{J,H}(T)=(\E_P-\E_Q)[\ind_{\{J\subseteq D\}} T(D\cap H)],\qquad
+ W_{J,H}=\E_Q[\ind_{\{J\subseteq D\}}9^{N_H}].
+\]
+We show $|D_{J,H}(T)|\le\eta_J W_{J,H}$ for every test $0\le T\le1$
+when $\eta_J\le8$. This follows from \eqref{eq:truncated} for $H=\blank$.
+If $\eta_J\ge2$, stop immediately. Each expectation is at most
+$(1+\eta_J/8)Q[J]\le\eta_J W_{J,H}$. Otherwise insert $i\notin H$,
+writing $Hi=H\cup\{i\}$ and $Ji=J\cup\{i\}$. Then
+\begin{align*}
+ D_{J,Hi}(T)-D_{J,H}(T)&=D_{Ji,H}(T(\,\cdot\,\cup\{i\}))-D_{Ji,H}(T),\\
+ W_{J,Hi}-W_{J,H}&=8W_{Ji,H}.
+\end{align*}
+Since $\eta_{Ji}\le4\eta_J\le8$, induction on $|H|$ gives the bound.
+Take $J=\blank$.
+
+For $T(S)=(1-z)^{|S|}$ the first increment is just $-zD_{Ji,H}(T)$.
+Summing along any ordering of $H$ and using the bound already proved,
+\[
+ |D_{J,H}(T)-(P[J]-Q[J])|
+ \le z\eta_J(W_{J,H}-Q[J])\qquad(\eta_J\le2).
+\]
+Indeed the absolute increments cost at most $4z\eta_J W_{Ji,H}$ each,
+and $W_{J,\blank}=Q[J]$. Starting at $J=\blank$, sum the increments
+once more, substituting this estimate at each singleton $\{i\}$ since
+$4a\le2$. If $H_i$ precedes $i$ in the ordering of $U$, the total
+error after the linear term is bounded by
+\[
+ 4z^2a\sum_{i\in U}(W_{\{i\},H_i}-Q[\{i\}])
+ =\tfrac12 z^2a\E_Q(9^{N_U}-1-8N_U),
+\]
+which suffices.
+\end{proof}
+
+\paragraph{The quantitative bound.}
+Take $U=\{g:pr_g\le Bx\}$, $B\ge4$, and $a=4096B^2xp$.
+Then $4096R\le a4^k$, so \eqref{eq:list} gives \eqref{eq:truncated}
+exactly in the needed range. A union bound on discarded labels, using
+\eqref{eq:loop}, proves for $a\le8$ under Proposition~\ref{prop:list}
+\begin{equation}\label{eq:finite}
+ \TV(P,\Q)\le4096B^2xp\,e^{40\Lambda}
+                    +6n\exp(h-Bx/16).
+\end{equation}
+Indeed restricting the random set can affect a bounded test only if a
+discarded label fails. Taking $B=4+16(A+2)/c$, the last term is at most
+$6/n$. Since $1/n\le p\le xp\to0$ eventually, this gives
+$\TV(P,\Q)\ll_{c,C,A,M}xp$ when $\Lambda\le M$. Section~\ref{sec:lower}
+will use \eqref{eq:thin} to show sharpness.
+
+\section{Covariance and the survival law}\label{sec:rows}
+
+\subsection{The common Poisson parameter}
+
+Let $X=C+U$, $Y=C+V$ with independent Poisson components of means
+$u,\mu-u,\mu-u$ for $\mu>0$ and $0\le u\le\mu$. Write $a=h-1$, $f=\Psi_h(\mu)$ and
+$J(u)=\PP(X\le a,Y\le a)$. Extend point masses by zero at negative
+indices. Directly,
+\begin{align}
+ J(u)&=\sum_{i=0}^a m_i(u)\Psi_{h-i}(\mu-u)^2,\nonumber\\
+ J'(u)&=\sum_{i=0}^a m_i(u)m_{a-i}(\mu-u)^2,\label{eq:der}\\
+ J''(u)&=\sum_{i=0}^a m_i(u)
+          \big(m_{a-i}(\mu-u)-m_{a-i-1}(\mu-u)\big)^2.\nonumber
+\end{align}
+Indeed $m_i'=m_{i-1}-m_i$. Shifting the common index in the derivative
+of its mass and applying the product rule to the two private tails
+gives the first square. Repeating with point masses gives the
+second. All sums are finite, including at the endpoints. Thus $J$ is
+increasing and convex, $J(0)=f^2$, $J(\mu)=f$, and
+\begin{equation}\label{eq:chord}
+ u\,m_a(\mu)^2\le J(u)-f^2
+ \le\frac{4u}{3\mu}\big(J(3\mu/4)-f^2\big)\qquad(0\le u\le3\mu/4).
+\end{equation}
+The lower bound holds all the way to $\mu$.
+
+Here is a uniform tail estimate. For $a\le\mu$,
+\[
+ \E[(X-a)^2\ind_{X\le a}]
+ \le \E[(X-\mu)(X-a)\ind_{X\le a}]\le\mu f .
+\]
+The first inequality is pointwise. The second follows by shifting
+the Poisson mass, which gives $\E[(X-\mu)q(X)]=
+\mu\E[q(X+1)-q(X)]$ with $q(i)=\min(i-a,0)$.
+Given $X$, the count $C$ has binomial law with $X$ trials and
+probability $\rho=u/\mu$, by dividing the two independent masses by
+their convolution. Consequently
+\[
+ \E[(C-\rho a)^2\ind_{X\le a}]
+ \le(\rho(1-\rho)+\rho^2)\mu f .
+\]
+Adding $V-(1-\rho)\mu$ gives a bound $\mu f$ for the corresponding
+moment of $Y-(1-\rho)\mu-\rho a$. On the joint failure event its
+absolute deviation is at least $(1-\rho)(\mu-a)$. Hence
+\begin{equation}\label{eq:decay}
+ (1-\rho)^2(\mu-a)^2J(\rho\mu)\le \mu f .
+\end{equation}
+
+Write $R_Q(g)$ for the sum of off-diagonal covariances in row $g$ of
+the indicator vector under a law $Q$. For $\Q$ only distinct conjugates
+contribute. If $t=t_g\ge2$, their common mean $u=x/t$ satisfies
+\begin{equation}\label{eq:share}
+ \frac{u}{\mu_g}\le\frac{2}{2t-1}\le\frac23,\qquad
+ (t-1)u\le\mu_g .
+\end{equation}
+Thus \eqref{eq:chord} and \eqref{eq:decay} give
+\begin{equation}\label{eq:rows}
+ 0\le R_{\Q}(g)\le\tfrac43 f_g,\qquad
+ (\mu_g-a)^2 R_{\Q}(g)\le22\mu_g f_g\quad(a\le\mu_g).
+\end{equation}
+Central rows vanish. On any block with $\max f_g=o(1)$,
+$R_{\Q}(g)=o(f_g)$ uniformly. Indeed $\mu_g\ge x/2\to\infty$, so the
+Poisson normal limit proved in Section~\ref{sec:normal} forces
+$(\mu_g-a)/\sqrt{\mu_g}\to+\infty$ uniformly. Otherwise a subsequence
+would have its lower tail bounded away from zero.
+
+\subsection{Light coordinates and heavy tables}
+
+Call a law associated if increasing tests have nonnegative covariance.
+Both $\Q$ and $P_0$ are associated by the argument of
+Section~\ref{sec:support}, since their failure bits are decreasing
+functions of independent variables.
+
+\begin{lemma}\label{lem:peel}
+For an associated bit vector, replacing any chosen set of coordinates by
+independent bits of the same marginals, independent also of the rest,
+costs at most twice the sum of the original covariance rows on that set
+in labelled variation.
+\end{lemma}
+\begin{proof}
+Replacing bit $I$ changes the expectation of a unit-interval test by
+the covariance, up to sign, of $I$ with its slice difference $H$ on the
+other coordinates. Write $N$ for their sum. Both $2N+H$ and $2N-H$
+are increasing since $|H|\le1$. Association bounds the absolute change
+by $2\Cov(I,N)$. The remaining subvector is still associated and already
+independent bits can be integrated out. Iterate.
+\end{proof}
+
+We give a second proof of qualitative labelled comparison to clarify the
+role of rare and nonrare labels. For each fixed $k$, the list estimates
+give, uniformly on $|J|\le k$,
+\begin{equation}\label{eq:fixed}
+ |P[J]-\Q[J]|\le O_k(xp)\Q[J]+3n^{-k-3},
+\end{equation}
+with dependence also on the fixed scale bounds. For $k=1,2$ summation
+gives a total marginal discrepancy $O(xp)\Lambda+O(n^{-3})$ and a
+sum of absolute off-diagonal covariance discrepancies
+\[
+ O(xp)(\Lambda+\Lambda^2)+O(n^{-2}).
+\]
+Indeed the sum of ordered joint probabilities under $\Q$ is at most
+$\Lambda^2+4\Lambda/3$, and differences of products of marginals
+are bounded by telescoping.
+
+Suppose $\Lambda\le M$. For fixed $\delta>0$ there are at most
+$M/\delta$ labels with $f_g>\delta$. On these heavy labels
+\eqref{eq:fixed} and finite inclusion and exclusion compare every atom,
+hence the complete table, within $o_\delta(1)$ as $n\to\infty$.
+On the rest apply Lemma~\ref{lem:peel} to $P_0$ and $\Q$.
+The row sums cost $o(1)$ in the successive limits $n\to\infty$,
+$\delta\downarrow0$, by \eqref{eq:rows} and the summed discrepancies.
+The replacement products differ by at most the sum of their marginal
+discrepancies, by changing one bit at a time.
+
+For clarity, this qualitative proof can also be transferred without any
+second differences. Couple the size of each sample with Bernoulli
+samples of biases $(1\pm2L^{-2})p$ using a common uniform ordering and
+independently sampled sizes. With probability $1-o(1)$ the size of
+interest lies between the extremes, by binomial variance and the bound
+$\E D_m\le mp$. The same holds for the middle Bernoulli sample.
+With both middle sizes bracketed, a given unit-interval test changes by
+at most the difference of the extreme failure counts. To take
+expectations, the extremes may be coupled monotonically by using common
+uniform random numbers for their sizes. This preserves all size estimates.
+For $pr_g\le Bx$ the extreme Poisson means differ by $O(1/L)$,
+and $|(\log\Psi_h)'|\le1$ by differentiation. Choose $B$ large enough
+that labels outside the cutoff cost $o(1)$ in total at both extremes by
+\eqref{eq:loop}. The singleton estimates therefore make the expected
+count difference $o(1)$. This argument does not require association
+of a fixed-size sample.
+
+\paragraph{Unrestricted survival.}
+For $\Lambda\to\infty$, the summed estimates show
+$\E_P|\D|\sim\Lambda$ and
+$\Var_P|\D|\ll\Lambda+o(\Lambda^2)$. The reference variance is at most
+$7\Lambda/3$. Thus both void probabilities tend to zero. Together with
+\eqref{eq:finite} this gives an absolute $o(1)$ comparison even for
+oscillating means, by taking further subsequences. The next section
+proves the sharper uniform error in \eqref{eq:survival}.
+
+\section{Two score rows and a uniform survival rate}\label{sec:tables}
+
+\subsection{Localizing a change to two labels}
+
+Take $B\ge4$ fixed, $p\le1/100$, $n\ge4$, $x\ge1$ and
+$\eta=B^2xp\le1/2048$. First inspect a set $U$ with $pr_i\le Bx$ for
+all $i\in U$. Write $\lambda=\sum_{i\in U}f_i$, $W=B^2x$.
+In particular $\mu_i\le W$ on $U$. Outside $U$ fill both rows with $h$.
+Use a mixed experiment with some supports active according to the vertex
+sample and the rest replaced by independent marks, as in
+Lemma~\ref{lem:switch}. The same marks are added to both scores. Call a
+label low if its resulting packing score is below $h$. Only low labels
+can change under insertions since $\pi_i\le\tau_i$ by disjointness.
+
+\begin{lemma}\label{lem:local}
+For independent inclusion, at any stage of replacement the variation
+distance of the two rows on $U$ from the final Poisson table is at most
+\[
+ 408\eta\,\E_{\Q}N_U^2\le 2000\eta(\lambda+\lambda^2)=:H .
+\]
+\end{lemma}
+
+\begin{proof}
+For $J=\{i,j\}$, allowing $i=j$, let $E_J$ be the supports bearing a
+label of $J$. Define $b_e(J)=0$ off $E_J$ and otherwise put
+\[
+ b_e(J)=w_e^2+\sum_{\substack{f\in E_J,\ f\ne e\\ f\cap e\ne\blank}}
+               p^{|e\cup f|}.
+\]
+As in the switching lemma,
+$\sum_e b_e(J)\le (1+16)p\sum_{e\in E_J}w_e\le34\eta$.
+In a step with $e$ omitted, let $L_J$ say that all labels of $J$ are
+low. Its probability is at most $4\Q[J]$. Indeed, replacing all the
+remaining real supports at labels in $J$ changes that probability by a
+factor at most $\exp(68\eta)\le2$, by the very same proof with the
+previous marks fixed. Restore $e$ as a Poisson mark, independent and
+zero with probability at least $1-w_e\ge1/2$. Average the previous
+marks to obtain the claim.
+
+For a test in $[0,1]$ write $T,T_+,T_k$ as in the switching lemma, now
+evaluating the two rows. With $w=w_e$, the signed error before averaging
+the sample and the previous marks is
+\[
+ T(S)+w(T_+-T)(S\cup e)-\E_{k\sim\Pois(w)}T_k(S).
+\]
+This expression has the correct expectation by forcing $e$. If no low
+label lies on $e$ it vanishes. Otherwise inserting a single trial in
+place of the Poisson count costs at most $w^2$ as before. The two
+first differences differ by at most two, and agree unless a remaining
+support $f\ne e$ on a low label touches $e$ and $f\setminus e\subseteq S$.
+In the absence of such contact, a low label has no new active support other than
+$e$, which is isolated whenever it bears that label. Saturated entries
+stay fixed. The absolute error is therefore bounded by
+\begin{equation}\label{eq:charge}
+ 3\sum_{i,j\in U}\ind_{L_J}\ind_{\{e\in E_J\}}
+ \left(w_e^2+w_e\sum_{\substack{f\in E_J,\ f\ne e\\ f\cap e\ne\blank}}
+       \ind_{\{f\setminus e\subseteq S\}}\right).
+\end{equation}
+Charge the trial error with $i=j$ and a contact with $i$ on $e$,
+$j$ on $f$. The low event decreases with $S$, so the expected charge
+for $i,j$ is at most $12 b_e(J)\Q[J]$. Sum over $e$ and use
+$\sum_{i,j\in U}\Q[\{i,j\}]=\E_{\Q}N_U^2\le 7\lambda/3+\lambda^2$
+by \eqref{eq:rows}.
+\end{proof}
+
+\subsection{Size changes for a general test}
+
+Here $m=np$ is integral. Set $d=Bp$, $w_i=1+i/m$ as in
+Section~\ref{sec:size} with one label. For a test $F$ of the actual
+table on $U$ let $N=N(S)$ count low labels in $U$. At $|S|=i$,
+\begin{equation}\label{eq:bothdiff}
+ |\nabla F(S)|\le dw_i N,\qquad
+ |\nabla^2 F(S)|\le4(dw_i)^2 N^2 .
+\end{equation}
+For the first bound expose the vertices for the $N$ low labels. A
+nonzero mixed difference still requires two exposures or a product on
+a low label, with absolute cost at most two. Use
+$2N/n\le d^2N^2$. Also $|F(S)-F(G)|\le N^2$, since if $N=0$ both
+tables are saturated.
+
+For clarity, the slice argument of Section~\ref{sec:size} works for
+any decreasing nonnegative majorant $W(S)$ in place of $N^2$ in the
+second bound of \eqref{eq:bothdiff}, provided $|F(S)-c_0|\le W(S)$
+for a constant $c_0$. Write $W_i$ for its slice average. Then
+$|\Delta Y_i|\le2W_i$ and $|\Delta^2 Y_i|\le4W_i$. In the interior
+$i+1\le n/2$, the mixed difference identity gives
+\[
+ |\Delta^2Y_i|\le4(4d^2 w_i^2+2/n)W_i\le64d^2 w_i^2W_i .
+\]
+The same bound holds elsewhere since $dw_i\ge1/4$. The centered
+calculation gives a transfer cost at most $320md^2\E_0 W$ where
+$\E_0$ denotes independent inclusion.
+
+For repeated draws, let $n_i$ denote the slice mean of $N$. For $i<m$,
+\eqref{eq:bothdiff} gives $|\Delta Y_i|\le4d n_i$.
+Summing the singleton bounds of Section~\ref{sec:size} gives
+$n_i\le e^{8d(m-i)}n_m$. Since $4d\le1-e^{-8d}$ for $0\le d\le1/16$,
+telescoping gives $|Y_i-Y_m|\le(e^{8d(m-i)}-1)n_m$. Here $md^2=\eta$,
+so \eqref{eq:repeat} bounds the extra cost by $32\eta n_m$.
+Proposition~\ref{prop:list} with one or two labels bounds both
+$\E_0 N^2$ and $n_m$ by $2\E_{\Q}N_U^2$. Thus for all three schemes the
+total error on both rows is at most $1112\eta\E_{\Q}N_U^2$.
+
+Take $B=16+16(A+2)/c$ and discard all labels violating the cutoff.
+By \eqref{eq:loop} the additional cost is at most
+$6n\exp(h-Bx/16)\le6e^{-x}/n$. Since $\sum_g r_g=n$,
+\[
+ \Lambda\ge\sum_g e^{-\mu_g}\ge e^{-x}\sum_g(1-pr_g)=n(1-p)e^{-x}.
+\]
+This absorbs the additional cost in $O(xp\Lambda)$, proving
+\eqref{eq:rate}. Projection gives either failure set at any level
+through $h$. The event that the two rows differ has reference
+probability zero, proving simultaneous agreement.
+
+\subsection{The extra saving when few failures can be seen}
+
+We prove \eqref{eq:overflow}. Work first with independent inclusion
+on $U$ satisfying the cutoff. Fix $s,\sigma$ and a test of the report.
+In the experiment with $e$ omitted, force a vertex set $J_0\supseteq e$
+of size at most four. Let $D(J_0)$ be the event that after this forcing
+there are at most $s$ failures of rule $\sigma$ in $U\setminus J_0J_0$.
+This is increasing in the vertex sample and in the previous marks.
+It is also increasing in $J_0$. The signed error above is zero unless
+$D(e)$ occurs, since otherwise all the tests see overflow and have
+the same value.
+
+Uniformly in the step and $J_0$,
+\begin{equation}\label{eq:brake}
+ \PP(D(J_0))\le e^{s+16-3\lambda/8}+H+32p\lambda=:D_0.
+\end{equation}
+Indeed, without forcing, restore $e$ as an ordinary support.
+The probability of at most $s+16$ failures is bounded by the first
+two terms by Lemma~\ref{lem:local} and Lemma~\ref{lem:twice}
+with $z=1/2$, since $2^{s+16}\le e^{s+16}$. If this event fails but
+$D(J_0)$ holds, some previously failing label $i$ outside the at most
+sixteen internal products must have gained a support. It was low in
+the omitted experiment. Its new support needs one of at most
+$2|J_0|$ partners in $S$. Opposite monotonicities and
+$\PP(L_{\{i\}})\le4f_i$ give the last term of \eqref{eq:brake}.
+
+Multiply \eqref{eq:charge} by $\ind_{D(e)}$. For the first summand,
+association bounds the joint probability by $4\Q[J]D_0$. For a
+contact, force $f\setminus e$ at cost $p^{|f\setminus e|}$. This can
+only reduce the low event, and we may enlarge $D(e)$ to $D(e\cup f)$
+on the original sample. Association again gives the same bound,
+now after paying for the forced vertices. Thus the distance for the
+report is at most $H D_0$, and is also at most $H$.
+
+Here is why this suffices even for unbounded $\lambda$. If
+$\lambda\le256(s+1)$, use $H$. For $\lambda\ge128(s+1)$ and
+$\eta\lambda^4\le16$, use
+\[
+ H D_0\ll\eta\lambda^2(e^{-\lambda/4}+\eta\lambda^2)\ll\eta
+\]
+since $p\le\eta$. Otherwise add the labels in any order and stop
+as soon as the running mean $w$ satisfies both $w\ge128(s+1)$
+and $\eta w^4\ge1$. The increment is at most one, so either
+$w\le256(s+1)$ or $\eta w^4\le16$. On this prefix the distance is
+$O(\eta(s+1)^2)$ by the previous bounds. The reference probability of
+avoiding overflow there is at most $e^{-w/4}\le6144/w^4\le6144\eta$.
+The full report is constant if the prefix already overflows. Comparing
+each expectation to that constant proves the desired bound on $U$.
+
+\subsection{Short certificates for the size transfers}
+
+At $S$ watch every failing label of rule $\sigma$ in $U$ if there are
+at most $s$, and any $s+1$ of them otherwise. If insertions preserve the
+active supports on these labels the report stays fixed. Indeed either
+overflow remains certified, or all other requested entries were already
+saturated. Put $v_i=(s+1)dw_i$. The expected absolute first change is at
+most $v_i$, by exposure on the watched labels.
+
+For two insertions $u,v$, a nonzero mixed difference requires $u$ or $v$
+exposed on this watch, or a product of the two on the watch. If $u$ is
+exposed, average over $v$. The triangle inequality bounds the average
+absolute mixed difference by $v_i+v_{i+1}\le3v_i$, using a fresh watch
+after inserting $u$. The same argument works in reverse order. The
+direct product term costs at most $4(s+1)/n$. In total the bound is
+$8v_i^2$. Thus $W(S)=2(s+1)^2$ works in the majorant argument. The
+uniform-subset transfer costs at most $640\eta(s+1)^2$.
+For words, $|\Delta Y_i|\le4d(s+1)$ for $i<m$ and $\E D_m\le mp$,
+giving a further cost at most $4\eta(s+1)$. Discarding labels as in
+\eqref{eq:rate} proves \eqref{eq:overflow}. Distinct reference classes
+read disjoint marks, giving the product in \eqref{eq:survival}.
+
+\section{When can one fit a simpler law?}\label{sec:iff}
+
+Throughout this section $\Lambda\le M$. By \eqref{eq:rate} it suffices to
+work with $\Q$. For $g$ in a class of size $t$ the row bound
+$R_{\Q}(g)\le(t-1)f_g(1-f_g)\le M(1-f_g)$ follows from
+$tf_g\le M$. If the right side of \eqref{eq:polar} holds, split the
+noncentral labels according as $f_g\le1/2$ or $f_g>1/2$. The first
+part has row sum $o(1)$ by \eqref{eq:rows}. The second has bounded
+size and each of its rows tends uniformly to zero. Apply
+Lemma~\ref{lem:peel}.
+
+Conversely suppose a noncentral class has $f_g\in[\delta,1-\delta]$
+on a subsequence. Its size is at most $M/\delta$ and
+$\mu_g\le 2(h-\log\delta)$ by the exponential tail test. Hence $u/\mu_g$
+is bounded below by a positive constant. We record an elementary way
+to lower-bound the derivative at zero in \eqref{eq:der}. With
+$v_k=m_{k-1}(\mu)$, $v_0=0$, the increments of $\mu v_k$ are
+$(\mu-k)m_k(\mu)$. Thus
+\begin{equation}\label{eq:tangent}
+ \mu v_k\le\mu v_h+(\mu-h)(\Psi_k(\mu)-\Psi_h(\mu))
+ \quad(k\ge0).
+\end{equation}
+Taking the endpoints $k=0$ and $k\to\infty$ bounds the slope in
+either direction and gives $v_h\ge\delta v_k$ for all $k$ when
+$\Psi_h(\mu)\in[\delta,1-\delta]$. For example, if $\mu\ge h$ use
+$(\mu-h)\Psi_h\le\mu v_h$ and $\Psi_k\le1$. With
+$k=\lfloor\mu\rfloor+1$, Stirling gives $\mu v_k^2\to1/(2\pi)$.
+Now \eqref{eq:chord} gives a positive covariance bounded away from zero.
+Changing the law by variation $\eta$ changes any bit covariance by at
+most $3\eta$. This proves necessity even for pairwise independent fits.
+
+If all marginals vanish uniformly, \eqref{eq:polar} applies. Replacing
+a Bernoulli variable of parameter $f$ by a Poisson variable of mean $f$
+costs $f(1-e^{-f})\le f^2$ in variation. Summing the costs gives
+$\sum f_g^2=o(1)$, the elementary Poisson approximation of Le Cam
+\cite{LeCam}. This proves sufficiency in \eqref{eq:light}.
+
+For necessity, suppose a class has a marginal at least $\delta>0$.
+The class count $I$ is bounded by $M/\delta$ and
+$\PP(I>0)\ge\delta$. Its complement count $J$ is independent of $I$.
+If $I+J$ is approximated by $\Pois(v)$, then $v$ stays bounded since
+$\E e^{-(I+J)}\ge e^{-M}$ by convexity and
+$\E e^{-\Pois(v)}=\exp(-(1-e^{-1})v)$. Pass to a subsequence on which
+$v\to v_0$ and each mass of both summands converges. Tightness follows
+from the mean bound. The limiting generating functions satisfy
+$A(z)B(z)=\exp(v_0(z-1))$ coefficientwise. This identity holds throughout
+the complex plane. Indeed if $a_i>0$ is a coefficient of $A$ then
+$a_i b_j\le m_{i+j}(v_0)$, giving absolute convergence for every $z$.
+The nonconstant polynomial $A$ has a complex root, a contradiction.
+This proves directly the finite-factor case of Raikov's theorem
+\cite{Raikov} needed here.
+
+The sharpness of the rate is proved at the end of the paper. All other
+parts of Theorem~\ref{th:law} now follow, subject only to the elementary
+normal estimate below.
+
+\section{The one-set threshold and its sharp displacement}\label{sec:one}
+
+For $h=1$ all marginals satisfy $f_g\le e^{-x/2}=o(1)$. The count
+comparison on bounded means and the void estimate on diverging means,
+applied along subsequences, give the first assertion of
+Theorem~\ref{th:one}. For $0\le v\le n$ the function
+\[
+ d(v)=\sqrt{v/n}-v/(2n)
+\]
+is increasing. Both sums in \eqref{eq:centers} are continuous, equal $n$
+at zero and at most $ne^{-n/2}\le1$ at $n$. Increasing the argument by
+$u\ge0$ within this interval decreases each sum by at least a factor
+$e^{u/2}$. Thus both crossings are unique and
+$0\le b\le y$, $L\le y\le2L$. The same estimate proves both
+one-sided window assertions. Factoring $e^{-y}$ out of the first sum
+gives the equation
+\[
+ 2\Theta L=\log\sum_g\exp(\Theta L c_g/n),\qquad \Theta=y/(2L),
+\]
+precisely \cite[(2.2)]{Yadin}.
+
+\subsection{An upper bound with a stability term}
+
+Let $s=y-b$, $p_b=\sqrt{b/n}$ and $t=e^{(L-b)/2}$. Since $\sum r_g=n$,
+the tangent $e^{-u}\ge1-u$ yields
+\[
+ 1=\sum_g e^{-a_gb-r_g d(b)}\ge t^2(1-p_b).
+\]
+In particular $t^2\le2$ for large $n$. To keep track of how far the
+first sum can have moved, put $A_0=e^{-b}$, $B_g=e^{-a_gb}$.
+Split $B_g=A_0+(B_g-A_0)$ and apply tangents at $0$ and $w$ to
+$e^{-r_gp_b}$. Using $B_g\ge e^{s/2}e^{-a_gy}$ and
+$0\le B_g-A_0\le e^{-b/2}$ gives
+\[
+ e^{-a_gb-r_g d(b)}
+ \ge A_0(1-r_gp_b)+e^{-w}\big[(1+w)(e^{s/2-a_gy}-A_0)
+                                  -r_g p_b e^{-b/2}\big].
+\]
+Thus, for every $w\ge0$,
+\[
+ (1+w)e^{s/2-w}\le
+ 1-t^2+t^2p_b+(1+w)e^{-w}t^2+e^{-w}\sqrt b\,t .
+\]
+Use $w=w(L)$ from \eqref{eq:saddle}. For $L\ge1$,
+$(\sqrt b-\sqrt L)t\le2$, as is seen for $b\ge L$ by bounding
+$(b-L)e^{-(b-L)/2}$. Completing the square in
+$-t^2+e^{-w}\sqrt L\,t$ gives
+\begin{equation}\label{eq:stable}
+ \left(1+\frac{w}{w+2}\right)\frac{s-U(L)}{2}
+ +\left(t-\sqrt{\frac{w}{w+2}}\right)^2
+ \le 2p_b+2(w+2)e^{-w}.
+\end{equation}
+Here $(1+w)\exp(U(L)/2-w)=1+w/(w+2)$, and we used
+$e^{(s-U(L))/2}\ge1+(s-U(L))/2$.
+
+The defining function in \eqref{eq:saddle} increases from zero to
+infinity. Taking logs gives
+$2w=\ell-\log4+\log(1+2/w)$, so $2w\sim\ell$ and
+$2w=\ell-\log4+4/\ell+o(1/\ell)$. Substituting this in $U$ gives
+\eqref{eq:sharp2}. The right side of \eqref{eq:stable} is smaller than
+every inverse power of $\ell$. This proves \eqref{eq:sharp} and forces
+$t\to1$ in the asserted equality case. In particular $y-b=o(L)$.
+Rounding $\sqrt{nX}$ by at most one changes $X$ by at most
+$2\sqrt{X/n}+1/n$. For $X=(1\pm\eps)^2y$ the rounded scales are
+therefore on the requisite sides of $b$ by distances tending to infinity.
+This answers the one-set question, with zero draws also giving the lower
+conclusion if the lower sample size is clipped at zero.
+
+\subsection{A binary pair with the same centralizers}\label{sec:binary}
+
+Take $q=2^{2k+3}$, $k\ge0$. For $e=0,1$ give $\F_q^2$ the law
+\begin{equation}\label{eq:cocycle}
+ (u,v)(w,z)=(u+w,v+z+u^2 w+e(uw)^{q/2}).
+\end{equation}
+The $e=0$ law is Higman's Suzuki group of type A with the squaring
+automorphism (up to reversing multiplication, see \cite[p.~81]{Higman}
+and \cite{BG}). The correction $C(u,w)=u^2w+e(uw)^{q/2}$ is
+biadditive, so $C(u,w)+C(u+w,t)=C(w,t)+C(u,w+t)$.
+The identity is $(0,0)$ and the inverse of $(u,v)$ is
+$(u,v+C(u,u))$. Commutation is equivalent to $uw(u+w)=0$.
+The $q$ elements with $u=0$ have centralizer size $q^2$ and every
+other element has centralizer size $2q$, under either law.
+Squaring gives $(0,u^3+eu)$. Each preimage of a second coordinate
+gives $q$ square roots of the corresponding central element.
+
+Since $3\nmid q-1$, cubing is bijective. For $e=1$ two different
+inputs $u,w$ collide exactly when $u^2+uw+w^2=1$. With $w\ne0$
+there is one solution for each $u/w$, since $t^2+t+1$ never vanishes
+and squaring is bijective. There is one further solution at $w=0$.
+Remove the diagonal $(1,1)$ to get $q$ ordered collisions. The zero
+fibre $\{0,1\}$ contributes two. Every other nonsingleton fibre has
+exactly three inputs, since $u+w$ is then a third input and the
+polynomial is cubic. The number of missed values is therefore
+$1+2(q-2)/6=(q+1)/3$.
+
+At $x=L+z+o(1)$ the noncentral term in $\Lambda$ is
+$q(q-1)e^{-(1-1/q)x}\to e^{-z}$. A represented central target pays
+the additional factor at most $e^{-q d(x)}=o(1)$. All such terms
+together are $o(1)$ since $qe^{-x/2}=O(1)$. The missed targets contribute
+zero in the first group and $(q+1)e^{-x/2}/3$ in the second, proving
+\eqref{eq:binary}.
+
+\subsection{Attainment to all logarithmic orders}
+
+Multiply the first group by a cyclic group of odd order $d$. The cyclic
+coordinate has exactly one square root. Put $R=2\log q$, $w=w(R)$,
+$d_*=R/w^2$ and $d=2\lfloor(d_*-1)/2\rfloor+1$ for large $q$.
+Then $d\sim4R/(\log R)^2$, $n=q^2d$ and $L=R+\log d$.
+In this paragraph call an error negligible if it is $o((\log R)^{-k})$
+for every fixed $k$. In particular $1/d$ and $d/d_*-1$ are negligible.
+
+Use the trial points $Y=R+2\log d$ and
+$B=R+\log d+\log((w+2)/w)$. At $Y$ the centralizer-only sum is
+$1+d^{-1}(1-q^{-1})e^{Y/q}$, since exactly $qd$ labels are central.
+At $B$ the true sum is
+\[
+ \sqrt{\frac{dw}{w+2}}\exp\left(-\sqrt{B/d}+\frac{B}{2qd}\right)
+ +\frac{w}{w+2}(1-q^{-1})e^{B/q}.
+\]
+Here $\sqrt{B/d}=w+O(w(\log d/R+1/d))$, so its difference from $w$
+is negligible. Replacing $d$ by $d_*$ in the prefactor and the exponent
+by $-w$ gives $2/(w+2)$ for the first term by \eqref{eq:saddle}.
+Both trial sums thus equal one up to negligible errors. The crossing
+estimate bounds horizontal errors by twice the absolute log errors.
+It follows that $y-b=Y-B+o((\log R)^{-k})$ for every $k$.
+Now $Y-B=U(R)+\log(d/d_*)$. The derivative of
+$\log(4w e^{2w}/(w+2))$ is at least two, so
+$|w(L)-w(R)|\le\frac12\log(L/R)$. Consequently $U(L)-U(R)$ is also
+negligible. This completes Theorem~\ref{th:one}.
+
+\section{Poisson tails and normal limits}\label{sec:normal}
+
+\subsection{Local estimates and a moving threshold}
+
+Put $d_h(v)=v-h-h\log(v/h)$ for $h,v>0$. Stirling's formula gives,
+uniformly for $v>0$ as $h\to\infty$,
+\[
+ m_h(v)=(1+o(1))\frac{\exp(-d_h(v))}{\sqrt{2\pi h}} .
+\]
+For $|u|<1$ the logarithm series bounds
+$|u-\log(1+u)-u^2/2|$ by $|u|^3/(1-|u|)$. Thus for $v\to\infty$
+and $(i-v)/\sqrt v\to z$ we have $d_i(v)\to z^2/2$ and
+$\sqrt v\,m_i(v)\to\ph(z)$.
+
+Spread each mass uniformly over
+$[(i-v)/\sqrt v,(i+1-v)/\sqrt v)$ and put zero elsewhere. The resulting
+density $p_v$ converges pointwise to $\ph$. Since $\min(p_v,\ph)$
+is dominated by $\ph$, its integral tends to one. Hence
+$\int|p_v-\ph|\to0$. In particular, for tests bounded by one whose
+values on the cell of $z$ converge for almost every $z$, expectations
+tend to the integral of the limiting test against $\ph$. We obtain
+\begin{equation}\label{eq:pass}
+  1-\Psi_h(v)\longrightarrow\Phi(t)
+   \qquad\text{if}\quad (v-h)/\sqrt v\to t .
+\end{equation}
+The same conclusion at either infinite endpoint follows by monotonicity.
+
+In the common-count model of Section~\ref{sec:rows}, suppose
+$\mu\to\infty$, $u/\mu\to\rho\in(0,1)$ and $(\mu-h)/\sqrt\mu\to t$.
+Given the common count $i$, both labels pass with probability
+$(1-\Psi_{\max(h-i,0)}(\mu-u))^2$. For fixed $z$ the index of its
+cell is $i=u+z\sqrt u+O(1)$, with $h-i>0$ eventually. Applying
+\eqref{eq:pass} to the private counts and the density argument to the
+common count gives
+\begin{equation}\label{eq:bivar}
+ \PP(X\ge h,Y\ge h)\ \longrightarrow\
+ \int_{\R}\ph(z)\Phi(ct+bz)^2\,dz=F_\rho^{\rm pair}(t),
+ \qquad b=\sqrt{\frac{\rho}{1-\rho}},\quad c=\sqrt{1+b^2}.
+\end{equation}
+Indeed for independent standard normals $Z,Z_1,Z_2$ the variables
+$(Z_i-bZ)/c$ have variance one and covariance $\rho$. Failure and
+passage have the same covariance.
+
+\subsection{How large can the normal covariance be?}
+
+We derive the diagonal case of Plackett's formula \cite{Plackett},
+including Sheppard's normal quadrant identity \cite[Chapter~5]{ODonnell}.
+Set $w=ct+bz$. In the integral in \eqref{eq:bivar} differentiation
+in $b$ is justified by a bound $O_t((1+|z|)\ph(z))$. The identity
+\[
+ \frac{d}{dz}\big(\ph(z)\ph(w)\big)
+ =-(1+b^2)(z+bt/c)\ph(z)\ph(w)
+\]
+allows an integration by parts against $\Phi(w)$, with vanishing boundary
+terms. The derivative of the integral in $b$ is consequently
+\[
+ \frac{2b}{1+b^2}\int_{\R}\ph(z)\ph(w)^2\,dz
+ =\frac{b\,\exp(-(ct)^2/(1+2b^2))}
+        {\pi(1+b^2)\sqrt{1+2b^2}},
+\]
+by completing the square about $z=-2bct/(1+2b^2)$. Since
+$\rho=b^2/(1+b^2)$, integration from $b=0$ gives
+\begin{equation}\label{eq:plackett}
+ G_\rho(t)=\int_0^\rho
+ \frac{\exp(-t^2/(1+s))}{2\pi\sqrt{1-s^2}}\,ds,\qquad
+ \rho\ph(t)^2\le G_\rho(t)\le G_\rho(0)=\frac{\arcsin\rho}{2\pi}.
+\end{equation}
+In particular $G_\rho$ decreases strictly with $|t|$ if $\rho>0$.
+
+\subsection{The center of the large collection of light labels}
+
+Let $N$ be Poisson of mean $v$. Sum $(h-N)$ and $(h-N)^2$ on $N<h$.
+Using $i m_i(v)=v m_{i-1}(v)$ to shift each factorial moment,
+their expectations are respectively
+\[
+ (h-v)\Psi_h(v)+h m_h(v),\qquad
+ ((v-h)^2+v)\Psi_h(v)-h(v-h)m_h(v).
+\]
+Nonnegativity gives, for $v>h\ge1$,
+\[
+ v/h-1\le\frac{m_h(v)}{\Psi_h(v)}
+ \le v/h-1+\frac{v/h}{v-h}.
+\]
+Consequently if $h\to\infty$ and $v/h\to a>1$,
+\begin{equation}\label{eq:precise}
+ \log\Psi_h(v)=-d_h(v)-\tfrac12\log h-K_a+o(1),
+ \qquad K_a=\log((a-1)\sqrt{2\pi}).
+\end{equation}
+The factor $a-1$ here uses the strict cutoff $N<h$.
+
+Return to $a=a'_j$, $D=D_j$, $\theta=\theta_j$. Since $\Psi_h$
+decreases continuously from one to zero, $b_n$ exists uniquely. In
+\eqref{eq:crit}, $R=(L-hD)/\sqrt h\to-D\beta/\sqrt{\alpha_j}$.
+For $v=ah+O(\sqrt h)$ the logarithm estimate gives
+\[
+ d_h(v)=hD+\theta(v-ah)+\frac{(v-ah)^2}{2a^2h}+o(1).
+\]
+We obtain the additive approximation
+\begin{equation}\label{eq:precision}
+ b_n=ah+
+ \frac{L-hD-\frac12\log h-K_a-\frac12(R/(a\theta))^2}{\theta}+o(1).
+\end{equation}
+Indeed at the displayed trial point plus $z/\theta+o(1)$ we have
+$(v-ah)/\sqrt h=R/\theta+o(1)$ and \eqref{eq:precise} gives
+$n\Psi_h(v)\to e^{-z}$. Taking $z$ of either sign arbitrarily small
+brackets $b_n$. In particular the same limit holds with
+$v=b_n+z/\theta+o(1)$.
+
+\paragraph{The universal barrier.}
+Since $\mu_g\le x+pr_g$ and $-1\le(\log\Psi_h)'\le0$,
+\begin{equation}\label{eq:aggregate}
+ \Lambda\ge\Psi_h(x)\sum_g e^{-pr_g}\ge(1-p)n\Psi_h(x).
+\end{equation}
+If $\Lambda\le M$ in \eqref{eq:crit}, choosing $e^{-z}>2M+1$ forces
+$x\ge b_n-O_{M,j}(1)$. For $t_g\ge j$ we have $\mu_g\ge x/a$.
+Using \eqref{eq:precision} and \eqref{eq:pass} at the lower bound for
+$\mu_g$ gives $f_g\le1-\Phi(\tau_j(\beta))+o(1)$ uniformly.
+
+For the subcritical assertion allow even bounded $h$. Since
+$\Psi_h(ah)\ge m_{h-1}(ah)=m_h(ah)/a$, Stirling with a bounded
+remainder gives $\log\Psi_h(ah)\ge-hD-\frac12\log h-O_a(1)$.
+If $(L-hD)/\sqrt L\to+\infty$, then
+$n\Psi_h(ah+(L-hD)/2)\to\infty$ by the log derivative bound.
+Thus \eqref{eq:aggregate} forces $x\ge ah+(L-hD)/2$ eventually.
+At $v=x/a$ we have $(v-h)/\sqrt v\to+\infty$, proving the uniform
+lightness claimed in Theorem~\ref{th:phase}.
+
+\section{Isolating the two transitions}\label{sec:trans}
+
+Fix $j=1,2$. Both windows satisfy
+\begin{equation}\label{eq:phase}
+ h\to\infty,\qquad \frac{x-ah}{a\sqrt h}\to T,\qquad n\Psi_h(x)\to B.
+\end{equation}
+In \eqref{eq:critical} these parameters are $T=\tau_j(\beta)$,
+$B=e^{-z}$ by \eqref{eq:precision}. In \eqref{eq:super} they are
+$T=t$, $B=0$ since $d_h(x)=hD+O(\sqrt h)$ and $\alpha D>1$.
+In each case $X\asymp L$, so integer rounding costs $o(1)$ in $x$.
+
+We construct one class of size $j$ in which each label has exactly
+one root. In that class $\mu_g=x/a+o(1)$, so the marginal pass
+probability tends to $\Phi(T)$. The case $j=2$ has common mean $x/2$,
+with ratio to $\mu_g$ tending to $2/3$. We will show that the rest
+contributes just the factor $e^{-B}$ to survival.
+
+\paragraph{The fields and actions.}
+Throughout take $q=3^{2k+3}$, $k\to\infty$. In $\F_q^\times$ the
+squares form a subgroup of odd order $(q-1)/2$, since the squaring
+homomorphism has kernel $\{\pm1\}$ and $q\equiv3\bmod4$. In particular
+$-1$ is a nonsquare. Write $\chi$ for the sign on these two cosets.
+We use products $(v,b)(w,c)=(v+b\cdot w,bc)$ where the scalars act
+by additive automorphisms. The action identity proves associativity,
+and the inverse is $(-b^{-1}\cdot v,b^{-1})$.
+
+\paragraph{One central label.}
+Take $H_q=\F_q\rtimes(\F_q^\times)^2$ with scalar action.
+The order $q(q-1)/2$ is odd, so $g\mapsto g^2$ has inverse
+$g\mapsto g^{(n+1)/2}$. Use the identity as the distinguished class.
+For a nonidentity $(v,b)$, the commuting condition on $(w,c)$ is
+\[
+ (1-c)v=(1-b)w .
+\]
+If $b=1$, it forces $c=1$, and otherwise it determines $w$ from $c$.
+Hence the other centralizers have size at most $q$.
+
+\paragraph{Two conjugate labels.}
+Take $G_q=(\F_q^3\times\Z/3)\rtimes\F_q^\times$, with action
+$b\cdot(v,z)=(bv,\chi(b)z)$. Its order is $3q^3(q-1)$.
+The elements $(0,\pm1,1)$ form one conjugacy class by this action.
+The square of $(v,z,b)$ is
+\[
+ ((1+b)v,(1+\chi(b))z,b^2).
+\]
+For a root of either label, $b=1$ forces $v=0$ and determines $z$,
+whereas $b=-1$ always gives the identity. Thus each label has one root
+and the identity has $1+3q^3$ roots. The latter has failure probability
+$o(1)$ since $p(1+3q^3)\gg q$ and $h=O(\log q)$.
+For every remaining label, either $b=1$ and $v\ne0$, forcing a commuting
+multiplier $c=1$, or $b\ne1$, determining the commuting vector from $c$.
+The centralizer sizes are at most $3q^3$ and $3(q-1)$ respectively.
+
+\paragraph{The other classes.}
+Let $U$ omit the distinguished class and the identity. In both
+constructions $c_g/n\le6/q$ on $U$. Using the proof of
+\eqref{eq:aggregate} on $U$ for the lower bound, and
+$\mu_g\ge x-3x/q$ for the upper bound, gives
+\[
+ (|U|-np)\Psi_h(x)\le\sum_{g\in U}f_g
+ \le n e^{3x/q}\Psi_h(x),\qquad
+ \max_{g\in U} f_g\le e^{3x/q}\Psi_h(x).
+\]
+Thus the sum tends to $B$ and the maximum tends to zero. Equations
+\eqref{eq:rows} and Lemma~\ref{lem:peel} give survival on $U$ under
+$\Q$ tending to $e^{-B}$. This event is independent of the distinguished
+class. Equations \eqref{eq:pass}, \eqref{eq:bivar} and Theorem~\ref{th:law}
+now give the asserted limits $F_j(T)e^{-B}$, and
+$\Lambda\to B+j(1-\Phi(T))$.
+
+The persistent marginal excludes any Poisson fit to the total count.
+In the first family $\TV(P,\B)\to0$. In the second,
+\begin{equation}\label{eq:checker}
+ \TV(P,\B)\to 2G_{2/3}(T)>0 .
+\end{equation}
+Indeed the two-label table differs from its product by the covariance
+on the diagonal and its negative off the diagonal. Taking a product
+with the same independent remainder leaves variation unchanged, and
+on this remainder the replacement costs $o(1)$. At $T=0$ the limiting
+distance is $\arcsin(2/3)/\pi$. Together with \eqref{eq:plackett} and
+the universal barrier this proves Theorem~\ref{th:phase}.
+
+\section{The exact critical locus for two labels}\label{sec:pairs}
+
+Fix $j\ge2$ and let $t_g\ge j$. The estimates \eqref{eq:fixed} for
+orders one and two imply $V(g,y)=\Cov_{\Q}(\ind_{g\in\D_*},
+\ind_{y\in\D_*})+o(1)$ uniformly without a mean restriction.
+Distinct nonconjugates therefore give $o(1)$. For distinct conjugates
+write $\mu=\mu_g=\mu_y$, $u=x/t_g$. By \eqref{eq:share} and
+\eqref{eq:der} the reference covariance is at most $J(\rho_j\mu)-f_g^2$.
+
+If the covariance stays above some positive constant, $f_g$ stays
+away from zero and one. By \eqref{eq:pass}, $(\mu-h)/\sqrt\mu$ stays
+bounded. On a subsequence where it tends to $t$, replacing $u$ by
+$\rho_j\mu$ gives limiting upper bound $G_{\rho_j}(t)$ by
+\eqref{eq:bivar}. This proves the unrestricted bound by
+\eqref{eq:plackett}. In \eqref{eq:crit} at bounded mean, put
+$\tau=\tau_j(\beta)$. The marginal bound forces $t\ge\tau$.
+The maximum over this half-line is $G_{\rho_j}(\max(0,\tau))$.
+
+In the latter regime suppose the marginal tends to $f>0$.
+Then $f\le1-\Phi(\tau)<1$, so the same compactness argument and strict
+increase of $\Phi$ force $(\mu-h)/\sqrt\mu\to t$ on the full sequence,
+where $1-\Phi(t)=f$. In particular $\mu/h\to1$. We saw that
+$x\ge b_n-O_{M,j}(1)$ and $b_n/h\to a$. But the mean formula yields
+\[
+ 2(x/\mu-1)\le u/\mu\le 2/(2t_g-1)\le\rho_j=2(a-1).
+\]
+Consequently $u/\mu\to\rho_j$, and integrality forces $t_g=j$
+eventually. By \eqref{eq:bivar} the limiting covariance is
+$G_{\rho_j}(t)$, and the limiting probability of joint failure is
+$f^2+G_{\rho_j}(t)$. This determines the full table because the two
+marginals are equal. When $f=0$ the covariance tends to zero.
+
+\paragraph{Attaining all points.}
+Let $K_j=(\Z/2)^j\rtimes\Z/j$ with the cyclic shift action. The
+vector with a single lit lamp and trivial rotation has conjugacy class
+of size $j$, since exactly the elements with trivial rotation commute
+with it. It has no square root, since coordinate sum modulo two is a
+homomorphism. In $H_q\times K_j$ take this lamp with identity first
+coordinate as $g$, and choose a distinct conjugate $y$. Outside the
+fixed set $\{1\}\times K_j$ the centralizer ratio is at most $6/q$.
+We have $\mu=x/a$ and $u/\mu=\rho_j$ exactly.
+
+For instance take $h=\lfloor\alpha_j L+\beta\sqrt L\rfloor$ for large
+$q$. For any $t\ge\tau$ set $X=b_n+a(t-\tau)\sqrt h$.
+Then $x\ge b_n-o(1)$, hence $n\Psi_h(x)\le1+o(1)$ and
+$\Lambda\le |K_j|+e^{3x/q}n\Psi_h(x)=O(1)$.
+By \eqref{eq:precision}, $(\mu-h)/\sqrt\mu\to t$. This realizes every
+nonzero point of \eqref{eq:locus}. It also attains the unrestricted
+ceiling by taking $\beta=t=0$. Finally at $X=4h+12L$ we have
+$\Lambda\le n\exp(h-x/4)\to0$, giving the zero point. This proves
+Theorem~\ref{th:pairs}.
+
+\section{Sharpness of the labelled error}\label{sec:lower}
+
+Use $h=1$. We exhibit in each scheme a set $U$ of rootless labels with
+$\sum_U f_g\to1$, $\Lambda\to1$, and, eventually,
+\begin{equation}\label{eq:sign}
+ \left|\sum_{g\in U}\big(P[\{g\}]-f_g\big)\right|\ge xp/128 .
+\end{equation}
+To detect this discrepancy by a bounded test, apply \eqref{eq:thin}
+on $U$ with $B=4$ in \eqref{eq:list}, so $a=2^{16}xp$. For large
+$n$ we have $a\le1/2$ and $\E_{\Q}9^{N_U}\le e^{80}$ by
+Lemma~\ref{lem:twice}. Taking $z=2^{-24}e^{-80}$ gives
+$\TV(P,\Q)\ge zxp/256$.
+
+\subsection{Independent inclusion}
+
+Use \eqref{eq:cocycle} with $e=0$, $x=L$ and $U$ the noncentral
+labels. Both assertions about the means follow from
+Section~\ref{sec:binary}. Each $g\in U$ has $d=(1-1/q)n\ge3n/4$
+two-vertex supports. Greedily remove pairs of intersecting supports.
+When none remain, at most $n/2$ supports are left, so we have removed
+at least $(2d-n)/4$ pairs. The probability of avoiding a single
+support is $1-p^2$ and of avoiding both members of a pair is
+$1-2p^2+p^3$. For $p\le1/64$ these are at least
+$e^{-p^2-2p^4}$ and $e^{-2p^2+p^3/2}$, respectively, by
+$\log(1-v)\ge-v-2v^2$ for $0\le v\le1/2$.
+Association of the avoidance events yields
+\[
+ \log P[\{g\}]\ge-d(p^2+2p^4)+(2d-n)p^3/8
+       \ge -dp^2+xp/32 .
+\]
+Here $f_g=e^{-dp^2}$, giving \eqref{eq:sign} with positive sign.
+
+\subsection{Uniform subsets}
+
+Take an elementary abelian group of exponent two, $X=2L$, and all
+nonidentity labels as $U$. For $g\in U$ the supports are a perfect
+matching. The reference probability is $e^{-x/2}$, giving the two
+mean limits since $x=2L+o(1)$ and the omitted label costs at most
+$e^{-x/2}$. After $i$ successful choices avoiding the matching, exactly
+$i$ of the remaining vertices are forbidden. Thus
+\[
+ \log P[\{g\}]
+  =\sum_{i<m}\log\frac{1-2i/n}{1-i/n}
+  \le -\frac{m(m-1)}{2n}-\frac{m(m-1)(2m-1)}{6n^2}
+  \le -x/2-xp/16
+\]
+eventually. The first bound uses $\log((1-2v)/(1-v))\le-v-v^2$
+for $0\le v<1/2$. In the second, the positive error $p/2$ is
+$o(xp)$ and the second term is asymptotic to $-xp/3$. Each marginal
+is therefore below its reference value by at least $f_g xp/32$ for
+large $n$, proving \eqref{eq:sign} with negative sign.
+
+\subsection{Uniform draws with replacement}
+
+Take the group on $\F_2^k\times\F_2^k\times\F_2$ with product
+\[
+ (u,v,c)(u',v',c')=(u+u',v+v',c+c'+u\cdot v').
+\]
+Bilinearity gives the group law as in \eqref{eq:cocycle}.
+The order is $n=2^{2k+1}$. Take $U$ to be the labels with
+$(u,v)\ne(0,0)$, and $X=4L/3$. Every square lies outside $U$.
+For $g\in U$, commutation with $g$ is the vanishing of the nonzero
+linear form pairing against $g$ under
+$[g,g']=u\cdot v'+u'\cdot v$. Hence $c_g=n/2$ and $f_g=e^{-3x/4}$.
+This proves the mean limits, with two omitted terms each at most
+$e^{-x/2}$.
+
+Fix $g\in U$. Its support graph is bipartite. Choose $y$ with
+$[y,g]=1$ and color a vertex $v$ by $[y,v]$. Across an edge the two
+colors sum to one. The neighborhood $B_v=\{v^{-1}g,gv^{-1}\}$ has size
+one on the centralizer and two elsewhere. With $q_v=|B_v|/n$ and
+uniform averaging over $v$,
+\begin{equation}\label{eq:neighbor}
+ \E_v q_v=\frac{3}{2n},\qquad \E_v q_v^2=\frac{5}{2n^2}.
+\end{equation}
+
+Let $F(S)$ indicate avoidance of $g$ and write $\E_i$ for expectation
+on the set of values of a word of $i$ independent draws. Put
+\[
+ Y_i=\E_i F,\qquad H_i(v)=\E_i[F(S)\ind_{\{S\cap B_v\ne\blank\}}],
+ \qquad Y_{i+1}=Y_i-\E_v H_i(v).
+\]
+Here repeated letters must be retained as distinct positions when
+counting visits. Define $M_v F(S)=\E_u[\ind_{\{u\in B_v\}} F(S\cup\{u\})]$
+and $A_r=\binom ir\E_{i-r} M_v^r F$, interpreted as zero for $r>i$.
+By inclusion and exclusion over the positions hitting $B_v$,
+\begin{equation}\label{eq:bon}
+ A_1-A_2\le H_i(v)\le\min(A_1,A_1-A_2+A_3).
+\end{equation}
+Indeed on a word with $d$ hits the successive terms before averaging
+are $F(S)\binom dr$. This also proves the inequalities at $d=0$.
+
+Take $i\le m\le n/10000$, as holds eventually. Since $F$ decreases,
+$M_v^rF\le q_v^rF$. Thus $H_i(v)\le i q_vY_{i-1}$ for $i\ge1$.
+Starting at $H_0=0$, induction gives
+\[
+ H_i(v)\le0.0005Y_i,\qquad Y_i\le1.001Y_{i+1}.
+\]
+Indeed the first bound gives the second by the recursion, and
+$(i+1)q_v\le0.0002$ for the next step. In particular
+\begin{align*}
+ \E_i M_v F
+ &=\E_u[\ind_{\{u\in B_v\}}(Y_i-H_i(u))]\ge0.999q_vY_i,\\
+ \E_i M_v^2 F &\ge0.999 q_v^2Y_i .
+\end{align*}
+For the second bound two inserted neighbors can never form an edge,
+even if equal, so their total loss is at most the sum of the two
+single losses. By \eqref{eq:bon}, for $i\ge1$,
+\begin{align}
+ H_i(v)&\ge0.99 i q_v Y_{i-1},\nonumber\\
+ H_i(v)&\le i\E_{i-1} M_v F-0.49 i(i-1)q_v^2Y_{i-1}.
+ \label{eq:refined}
+\end{align}
+For the lower bound $A_2\le0.001 i q_v Y_{i-1}$ by the adjacent
+ratio and $iq_v\le0.0002$. For the upper bound, $i\ge2$ gives
+$A_2\ge0.999\binom i2 q_v^2Y_{i-1}$ and for $i\ge3$ we have
+$A_3\le0.001\binom i2 q_v^2Y_{i-1}$ by applying the ratio twice.
+
+Symmetry of adjacency gives
+$\E_v\E_{i-1}M_v F=\E_v q_v(Y_{i-1}-H_{i-1}(v))$.
+Averaging \eqref{eq:refined} and using \eqref{eq:neighbor} therefore gives
+\[
+ \E_v H_i(v)\le
+ \left(\frac{3i}{2n}-\frac{37i(i-1)}{10n^2}\right)Y_{i-1},
+\]
+since $(0.99+0.49)5/2=3.7$. Also
+$Y_{i-1}-Y_i\le1.01\frac{3(i-1)}{2n}Y_i$ for $i\ge1$,
+by the crude bound on $H_{i-1}$ and two adjacent ratios (zero
+difference at $i=1$). Apply this to the positive term and
+$Y_{i-1}\ge Y_i$ to the negative term. Using $3.7-1.01(3/2)^2>11/8$,
+\[
+ \frac{Y_{i+1}}{Y_i}\ge1-\frac{3i}{2n}+\frac{11i(i-1)}{8n^2}
+ \ge\exp(b(i+1)-b(i)),\qquad b(i)=-\frac{3i^2}{4n}+\frac{i^3}{64n^2}.
+\]
+Both bounds hold at $i=0$ as well. To check the exponential bound,
+$0\le r=b(i)-b(i+1)\le(3i/2+3/4)/n$. Substituting in
+$e^{-r}\le1-r+r^2/2$ reduces the claim to
+$-13i^2+163i+19\le48n$, true in our range.
+Thus $Y_m\ge f_g\exp(xp/64)$, proving \eqref{eq:sign} with positive
+sign.
+
+\subsection{Sharpness for the survival event}
+
+The preceding thinning test detects a discrepancy, but does it persist
+for the specific test of no failures? Set $\lambda_*=10^{-24}$. Keep the
+elementary abelian example for uniform sets, with $a=1/2$. Use the
+binary Heisenberg example just given for both independent inclusion and
+repeated draws, with $a=3/4$. Keep the corresponding sets $U$ and
+take $X=(L-\log\lambda_*)/a$. Now $x=X+o(1)$, $f_g=e^{-ax}$ on $U$,
+and $\sum_U f_g\to\lambda_*$ as does $\Lambda$, since at most two
+terms were omitted. The three singleton arguments apply unchanged.
+In particular each label in the Heisenberg example has $3n/4$
+supports, enough for the intersecting pairs argument. Each difference
+$P[\{g\}]-f_g$ on $U$ has the asserted sign and magnitude at least
+$xp f_g/64$. Thus their sum has magnitude at least $\lambda_*xp/128$
+eventually.
+
+Apply \eqref{eq:thin} at $z=1$ with coefficient $2^{16}xp$ again.
+For $N=N_U$, let $R=\E_{\Q}(9^N-1-8N)$. The integrand is nonnegative
+and vanishes for $N=0,1$. By Cauchy--Schwarz,
+\begin{align*}
+ R^2
+ &\le \E_{\Q}\big[|\D_*|(|\D_*|-1)\big]\,\E_{\Q}(81^N-1)\\
+ &\le\Lambda(\Lambda+44/x)(e^{3280\Lambda}-1).
+\end{align*}
+Here we used \eqref{eq:rows} with $h-1=0$, $\mu_g\ge x/2$, and
+Lemma~\ref{lem:twice}. For $\Lambda\le10^{-22}$ and $x\ge10^{32}$
+we have $e^{3280\Lambda}-1\le6560\Lambda$, giving
+$R\le\Lambda/2^{26}$. Thus the nonlinear remainder costs at most
+$xp\Lambda/1024\le xp\lambda_*/512$ eventually.
+
+Finally $e^{-x/2}\le p$ since $x\ge L$ for large $n$. Each omitted
+marginal is at most $p$ under $\Q$ and $3p$ under $P$, by the singleton
+estimate with $B=64$ or the loop bound $3\exp(1-4x)$ beyond this cutoff.
+Restoring those labels costs at most $8p=o(xp)$. As the linear term
+enters with a minus sign in the void probability, the reference product
+exceeds survival for independent inclusion and repeated draws, with
+the reverse inequality for uniform sets. The difference in absolute
+value is at least $\lambda_*xp/256$ eventually. This completes the proof
+of Theorem~\ref{th:law}.
+
+\newpage
+\section*{Formal statements and verification}
+
+The accompanying proofs use Lean 4.24.0 and Mathlib v4.24.0. There are
+no external mathematical hypotheses. In particular the probabilistic
+estimates, limits and group constructions are part of the development.
+The article uses standard probabilistic notation for expectations.
+The formalization uses finite mixtures for sampling and capping, an
+exact convergent series for the independent marks, and real integrals
+for normal probabilities.
+
+The following entries are relative to the namespace \code{Bases}.
+A \code{Play} contains one finite group and its sampling data.
+A \code{Regime} lets these vary with the index, imposing the stated
+bounds eventually. The entries with prefix \code{Article} in
+\code{Conventions.lean} also give direct finite formulas and uniform
+quantifiers.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.32\linewidth}@{\hspace{.02\linewidth}}p{.66\linewidth}@{}}
+\hline
+Result & Selected Lean declarations \\
+\hline
+Deletion and packing & \code{Article.deletion_labels}, \code{Article.packing_labels} \\
+Sampling and reference & \code{Article.sampling_formula}, \code{Article.reference_formula} \\
+Relative comparison & \code{sample_tuple}, \code{Article.uniform_tuples} \\
+Labelled distance & \code{Article.uniform_rate}, \code{all_optimal} \\
+Joint score vectors & \raggedright \code{Article.table_formula}, \code{Profile.variation_projection},
+  \code{Article.inspection_theorem} \tabularnewline
+Reports with overflow & \raggedright \code{Profile.Panel.localized}, \code{Profile.Watch.certify},
+  \code{Profile.Window.censored} \tabularnewline
+Covariance control & \code{harris}, \code{shared_convex}, \code{row_decay} \\
+Survival & \raggedright \code{Article.uniform_survival}, \code{universal_defect_law},
+  \code{Article.sharp_survival} \tabularnewline
+Product and count fits & \raggedright \code{Regime.independent_iff}, \code{Regime.poisson_iff},
+  \code{Regime.must_polarize}, \code{Regime.must_light} \tabularnewline
+One-set question & \code{unit_law}, \code{yadin_identity}, \code{Article.yadin} \\
+Optimal displacement & \raggedright \code{envelope_rapid}, \code{secondary_upper},
+  \code{saddle_rigid}, \code{exact_sharpness} \tabularnewline
+The binary laws & \code{centralizer_separation} \\
+Normal limits & \code{local_normal}, \code{normal_common}, \code{critical_quadrant} \\
+Deletion scales & \raggedright \code{bulk_precision}, \code{phase_light}, \code{critical_upper},
+  \code{universal_phase}, \code{explicit_transitions} \tabularnewline
+Cost of independence & \code{normal_gap}, \code{Spot.independent_gap} \\
+Sharp pair bounds & \code{Regime.arcsine_ceiling}, \code{Regime.critical_ceiling} \\
+Limit tables & \code{critical_pairs}, \code{pair_locus}, \code{Regime.peer_table} \\
+\hline
+\end{tabular}
+\end{center}
+
+The verification driver compiles the proof tree, prints statements
+and their logical dependencies, and replays the project declarations
+in the kernel at trust level zero. Only propositional extensionality,
+classical choice and quotient soundness occur as foundational assumptions.
+The proof tree and its statements can be inspected independently of
+the exposition.
+
+\paragraph{Authorship and review.}
+This preprint and its accompanying formalization are the work of the
+AI collaboration named on the first page. The paper has not undergone
+peer review. Kernel checking certifies the stated formal propositions.
+The interpretation of the model, correspondence with the prose and
+attribution of prior work remain open to independent scrutiny.
+
+\newpage
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Amit}
+Y.~Amit, L.~Chen, C.~Housholder, J.~Im, J.~Khan, S.~J.~Miller,
+M.~Palomares and D.~Pradhan.
+Product and quotient set dominance in finite groups.
+\arx{2610.12912v1}.
+
+\bibitem{BG}
+A.~Bors and S.~P.~Glasby.
+Finite $2$-groups with exactly three automorphism orbits.
+\arx{2011.13016v3}.
+
+\bibitem{CM}
+D.~Christofides and K.~Markstr\"om.
+The thresholds for diameter 2 in random Cayley graphs.
+\arx{1108.3547v1}.
+
+\bibitem{CMrange}
+D.~Christofides and K.~Markstr\"om.
+The range of thresholds for diameter 2 in random Cayley graphs.
+\arx{1202.6673v1}.
+
+\bibitem{CMS}
+D.~Christofides, K.~Markstr\"om and C.~Savvidou.
+Diameter thresholds of random Cayley graphs.
+\arx{2605.29457v1}.
+
+\bibitem{Finner}
+H.~Finner.
+A generalization of H\"older's inequality and some probability inequalities.
+\emph{Ann. Probab.} \textbf{20} (1992), 1893--1901.
+
+\bibitem{GGLZ}
+A.~Godbole, S.~Gutekunst, V.~Lyzinski and Y.~Zhuang.
+Logarithmic representability of integers as $k$-sums.
+\emph{Integers} \textbf{15A} (2015), A5.
+
+\bibitem{GLLT}
+A.~Godbole, C.~M.~Lim, V.~Lyzinski and N.~G.~Triantafillou.
+Sharp threshold asymptotics for the emergence of additive bases.
+\arx{1110.1745v3}.
+
+\bibitem{Harris}
+T.~E.~Harris.
+A lower bound for the critical probability in a certain percolation process.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+
+\bibitem{Higman}
+G.~Higman.
+\href{https://doi.org/10.1215/ijm/1255637483}{Suzuki $2$-groups}.
+\emph{Illinois J. Math.} \textbf{7} (1963), 79--96.
+
+\bibitem{JiaShen}
+X.~Jia and J.~Shen.
+Nathanson's deletion problem and bases for finite cyclic groups.
+\arx{2612.35261v1}.
+
+\bibitem{LeCam}
+L.~Le Cam.
+An approximation theorem for the Poisson binomial distribution.
+\emph{Pacific J. Math.} \textbf{10} (1960), 1181--1197.
+
+\bibitem{LPS}
+M.~E.~Lladser, P.~Poto\v{c}nik, J.~\v{S}ir\'a\v{n},
+J.~\v{S}iagiov\'a and M.~C.~Wilson.
+The diameter of random Cayley digraphs of given degree.
+\arx{0706.3539v1}.
+
+\bibitem{MV}
+S.~J.~Miller and K.~Vissuet.
+Most subsets are balanced in finite groups.
+\arx{1308.2344v2}.
+
+\bibitem{ODonnell}
+R.~O'Donnell.
+\emph{Analysis of Boolean Functions}.
+Cambridge University Press, 2014.
+
+\bibitem{Okechukwu}
+O.~Okechukwu.
+Sharp sparse bases in finite groups and Latin hypercubes.
+\href{https://hexagonmath.org/abs/2612.06158v1}{Hexagon:2612.06158v1}.
+
+\bibitem{Plackett}
+R.~L.~Plackett.
+\href{https://doi.org/10.1093/biomet/41.3-4.351}{A reduction formula for normal
+multivariate integrals}.
+\emph{Biometrika} \textbf{41} (1954), 351--360.
+
+\bibitem{Raikov}
+D.~Raikov.
+On the decomposition of Gauss and Poisson laws.
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{2} (1938), 91--124.
+
+\bibitem{Sandor}
+C.~S\'andor.
+Random $B_h$ sets and additive bases in $\Z_n$.
+\emph{Integers} \textbf{7} (2007), A32.
+
+\bibitem{Yadin}
+A.~Yadin.
+When do random subsets decompose a finite group?
+\emph{Israel J. Math.} \textbf{174} (2009), 203--219.
+For the one-set question see \arx{0712.3019v1},
+\href{https://arxiv.org/pdf/0712.3019v1\#page=15}{p.~15}.
+
+\bibitem{Zhi}
+Y.~Zhi.
+Exact diameter windows for random Cayley graphs on odd-order abelian groups.
+\arx{2609.28573v1}.
+\end{thebibliography}
+\end{document}
